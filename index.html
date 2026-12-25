@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Task Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <p class="nav-heading">MENU</p>
+
+                <a href="#" class="nav-link active" data-filter="all">
+                    <span>▦</span> All Tasks
+                </a>
+
+                <a href="#" class="nav-link" data-filter="pending">
+                    <span>◷</span> Pending
+                </a>
+
+                <a href="#" class="nav-link" data-filter="completed">
+                    <span>✓</span> Completed
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Stay organized. Stay productive.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>My Tasks</h1>
+                    <p>Manage your daily activities.</p>
+                </div>
+
+                <div class="user-profile">
+                    <div class="avatar">R</div>
+                    <span>My Workspace</span>
+                </div>
+            </header>
+
+            
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+
+            </section>
+
+            <!-- Task Form -->
+            <section class="task-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Add New Task</h2>
+                        <p>Create a task to stay organized.</p>
+                    </div>
+                </div>
+
+                <form id="taskForm">
+
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input
+                            type="text"
+                            id="taskTitle"
+                            placeholder="What do you need to do?"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="taskPriority">Priority</label>
+
+                            <select id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Due Date</label>
+                            <input type="date" id="taskDate">
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        + Add Task
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- Task List -->
+            <section class="task-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Task List</h2>
+                        <p>Your tasks and activities.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchTask"
+                        placeholder="Search tasks..."
+                    >
+                </div>
+
+                <div id="taskList" class="task-list">
+
+                    <div class="empty-state">
+                        <h3>No tasks yet</h3>
+                        <p>Create your first task to get started.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
